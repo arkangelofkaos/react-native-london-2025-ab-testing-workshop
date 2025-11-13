@@ -39,7 +39,8 @@ const HomeScreen: React.FC = () => {
 
   // Determine if LocalDeals tab should be shown
   const showLocalDeals =
-    locale === 'es' && exp.show_local_deals_es;
+      (locale === 'es' && exp.show_local_deals_es) ||
+      (locale === 'fr' && exp.show_local_deals_fr);
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>

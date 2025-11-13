@@ -17,7 +17,40 @@ interface LocalDeal {
   description: string;
 }
 
-const mockDeals: LocalDeal[] = [
+const mockFrenchDeals: LocalDeal[] = [
+    {
+        id: '6',
+        title: 'Paris Seine River Cruise',
+        discount: '45%',
+        description: 'Sightseeing cruise on the Seine with audio guide and sunset option',
+    },
+    {
+        id: '7',
+        title: 'Lyon Gastronomy Tour',
+        discount: '30%',
+        description: 'Taste local specialties on a guided food walk through Lyon\'s bouchons',
+    },
+    {
+        id: '8',
+        title: 'Nice Côte d\'Azur Beach Pass',
+        discount: '35%',
+        description: 'Access to premium beach lounges and water-sport discounts on the Riviera',
+    },
+    {
+        id: '9',
+        title: 'Bordeaux Vineyard Tasting',
+        discount: '40%',
+        description: 'Guided wine tasting with cellar tour at top Bordeaux estates',
+    },
+    {
+        id: '10',
+        title: 'Versailles Palace Guided Tour',
+        discount: '25%',
+        description: 'Skip-the-line guided visit of the Palace of Versailles and gardens',
+    },
+];
+
+const mockSpanishDeals: LocalDeal[] = [
   {
     id: '1',
     title: 'Madrid Tapas Tour',
@@ -49,6 +82,11 @@ const mockDeals: LocalDeal[] = [
     description: 'Fast-track entry to the stunning Alhambra palace',
   },
 ];
+
+const mockDealMap: Record<'fr' | 'es', LocalDeal[]> = {
+    fr: mockFrenchDeals,
+    es: mockSpanishDeals
+}
 
 const LocalDealsScreen: React.FC = () => {
   const { track, locale } = useExperiments();
@@ -83,7 +121,7 @@ const LocalDealsScreen: React.FC = () => {
         <Text style={styles.headerSubtitle}>{t('local_deals_subtitle')}</Text>
       </View>
       <FlatList
-        data={mockDeals}
+        data={mockDealMap[locale]}
         renderItem={renderDeal}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
