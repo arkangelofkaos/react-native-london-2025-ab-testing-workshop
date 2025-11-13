@@ -42,6 +42,7 @@ interface ExperimentProviderProps {
   children: ReactNode;
 }
 
+// not used
 export const ExperimentProvider: React.FC<ExperimentProviderProps> = ({ children }) => {
   const [exp, setExp] = useState<ExperimentConfig>(DEFAULT_EXPERIMENTS);
   const [isLoading, setIsLoading] = useState(true);
